@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turf Booking Form | TurfPro</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+  background:#0f1115;
+  font-family:'Segoe UI', sans-serif;
+  color:white;
+}
+.navbar-custom{
+  background:#111827;
+  padding:15px 40px;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+}
+.form-card{
+  background:#181c22;
+  border-radius:15px;
+  padding:30px;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+.form-control,
+.form-select{
+  background:#1e293b;
+  color:white;
+  border:1px solid #374151;
+}
+.form-control::placeholder{
+  color:#9ca3af;
+}
+.form-control:focus,
+.form-select:focus{
+  background:#1e293b;
+  color:white;
+  border-color:#2563eb;
+  box-shadow:none;
+}
+.btn-primary{
+  background:#2563eb;
+  border:none;
+}
+.btn-primary:hover{
+  background:#1d4ed8;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark navbar-custom">
+  <div class="container-fluid">
+    <span class="logo">🏟 TurfPro</span>
+    <a href="index.html" class="btn btn-outline-light btn-sm">Back</a>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="form-card">
+        <h3 class="mb-4 text-center">Book Your Turf</h3>
+
+        <form id="bookingForm" novalidate>
+
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="phone" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Select Sport</label>
+            <select id="sport" class="form-select" required>
+              <option selected disabled>Choose Sport</option>
+              <option>Football</option>
+              <option>Cricket</option>
+              <option>Badminton</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Select City</label>
+            <select id="city" class="form-select" required>
+              <option selected disabled>Choose City</option>
+              <option>Erode</option>
+              <option>Tirupur</option>
+              <option>Coimbatore</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Booking Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Select Time Slot</label>
+            <select id="time" class="form-select" required>
+              <option selected disabled>Choose Time Slot</option>
+              <option>6 AM - 7 AM</option>
+              <option>7 AM - 8 AM</option>
+              <option>5 PM - 6 PM</option>
+              <option>6 PM - 7 PM</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Additional Notes</label>
+            <textarea id="message" class="form-control" rows="3"></textarea>
+          </div>
+
+          <div class="form-check mb-3">
+            <input id="terms" class="form-check-input" type="checkbox" required>
+            <label class="form-check-label">
+              I agree to the terms and conditions
+            </label>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary btn-lg">
+              Confirm Booking
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ FIXED SCRIPT -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+  const form = document.getElementById("bookingForm");
+
+  let name = document.getElementById("name");
+  let email = document.getElementById("email");
+  let phone = document.getElementById("phone");
+  let sport = document.getElementById("sport");
+  let city = document.getElementById("city");
+  let date = document.getElementById("date");
+  let time = document.getElementById("time");
+  let terms = document.getElementById("terms");
+
+  let nameRegex = /^[A-Za-z\s]{3,}$/;
+  let phoneRegex = /^[0-9]{10}$/;
+  let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function clearError(input) {
+    let error = input.parentNode.querySelector(".error");
+    if (error) error.remove();
+  }
+
+  function showError(input, message) {
+    clearError(input);
+    let error = document.createElement("div");
+    error.className = "text-danger mt-1 error";
+    error.innerText = message;
+    input.parentNode.appendChild(error);
+  }
+
+  // ✅ REAL-TIME VALIDATION
+
+  name.addEventListener("input", () => {
+    if (nameRegex.test(name.value.trim())) clearError(name);
+  });
+
+  email.addEventListener("input", () => {
+    if (emailRegex.test(email.value.trim())) clearError(email);
+  });
+
+  phone.addEventListener("input", () => {
+    if (phoneRegex.test(phone.value.trim())) clearError(phone);
+  });
+
+  sport.addEventListener("change", () => {
+    if (sport.selectedIndex !== 0) clearError(sport);
+  });
+
+  city.addEventListener("change", () => {
+    if (city.selectedIndex !== 0) clearError(city);
+  });
+
+  date.addEventListener("input", () => {
+    if (date.value) clearError(date);
+  });
+
+  time.addEventListener("change", () => {
+    if (time.selectedIndex !== 0) clearError(time);
+  });
+
+  terms.addEventListener("change", () => {
+    if (terms.checked) clearError(terms);
+  });
+
+  // ✅ SUBMIT VALIDATION
+
+  form.addEventListener("submit", function(e) {
+
+    let isValid = true;
+
+    document.querySelectorAll(".error").forEach(el => el.remove());
+
+    if (!nameRegex.test(name.value.trim())) {
+      showError(name, "Enter valid name");
+      isValid = false;
+    }
+
+    if (!emailRegex.test(email.value.trim())) {
+      showError(email, "Enter valid email");
+      isValid = false;
+    }
+
+    if (!phoneRegex.test(phone.value.trim())) {
+      showError(phone, "Enter valid 10-digit phone");
+      isValid = false;
+    }
+
+    if (sport.selectedIndex === 0) {
+      showError(sport, "Select sport");
+      isValid = false;
+    }
+
+    if (city.selectedIndex === 0) {
+      showError(city, "Select city");
+      isValid = false;
+    }
+
+    if (!date.value) {
+      showError(date, "Select date");
+      isValid = false;
+    }
+
+    if (time.selectedIndex === 0) {
+      showError(time, "Select time");
+      isValid = false;
+    }
+
+    if (!terms.checked) {
+      showError(terms, "Accept terms");
+      isValid = false;
+    }
+
+    if (!isValid) {
+    e.preventDefault();
+} else {
+    e.preventDefault();
+
+    // ✅ Collect data
+    const bookingData = {
+        name: name.value,
+        email: email.value,
+        phone: phone.value,
+        sport: sport.value,
+        city: city.value,
+        date: date.value,
+        time: time.value
+    };
+
+    // Get existing bookings or empty array
+    let bookings = JSON.parse(localStorage.getItem("turfBookings")) || [];
+
+    // Add new booking
+    bookings.push({
+        name: name.value,
+        sport: sport.value,
+        city: city.value,
+        date: date.value,
+        time: time.value
+    });
+
+    // Save back
+    localStorage.setItem("turfBookings", JSON.stringify(bookings));
+
+    // ✅ Show popup then redirect
+    Swal.fire({
+        title: "Booking Confirmed 🎉",
+        text: "Redirecting to home...",
+        icon: "success",
+        confirmButtonColor: "#2563eb"
+    }).then(() => {
+        window.location.href = "index.html";
+    });
+
+    form.reset();
+}
+  });
+
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>

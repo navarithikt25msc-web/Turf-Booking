@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Turf Booking - Erode | Tirupur | Coimbatore</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0f1115;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar-custom {
+            background: #111827;
+            padding: 20px 60px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* FILTER SECTION */
+        .filters-section {
+            padding: 30px 60px;
+        }
+
+        /* SPORTS */
+        .sport-card {
+            min-width: 160px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 600;
+            transition: 0.3s;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        .football {
+            background: linear-gradient(135deg, #facc15, #f97316);
+        }
+
+        .cricket {
+            background: linear-gradient(135deg, #4ade80, #16a34a);
+        }
+
+        .badminton {
+            background: linear-gradient(135deg, #fda4af, #ef4444);
+        }
+
+        /* VENUE CARDS */
+        .card {
+            background: #181c22;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .rating {
+            color: #facc15;
+        }
+
+        .offer {
+            background: #ef4444;
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container-fluid">
+            <span class="logo">🏟 TurfPro</span>
+            <a href="my-bookings.html" class="btn btn-primary btn-lg">
+                My Bookings
+            </a>
+        </div>
+    </nav>
+
+    <!-- FILTERS -->
+    <div class="filters-section">
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="Search venue...">
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select">
+                    <option>All Cities</option>
+                    <option>Erode</option>
+                    <option>Tirupur</option>
+                    <option>Coimbatore</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <select class="form-select">
+                    <option>Sort by Price</option>
+                    <option>Low to High</option>
+                    <option>High to Low</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-select">
+                    <option>Sort by Rating</option>
+                    <option>High to Low</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SPORTS ROW -->
+    <div class="container mb-4">
+        <div class="d-flex gap-4 overflow-auto">
+
+            <a href="football.html" class="sport-card football">
+                ⚽ Football
+            </a>
+
+            <a href="cricket.html" class="sport-card cricket">
+                🏏 Cricket
+            </a>
+
+            <a href="badminton.html" class="sport-card badminton">
+                🏸 Badminton
+            </a>
+
+        </div>
+    </div>
+
+    <!-- VENUE GRID -->
+    <div class="container pb-5">
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+            <div class="col-md-4">
+                <div class="card text-white">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018" class="card-img-top">
+
+                    <div class="card-body">
+                        <div class="offer">20% OFF</div>
+                        <h5 class="card-title">Sports Sanity Arena</h5>
+                        <p>Erode</p>
+                        <p class="price">₹800/hr</p>
+                        <p class="rating">⭐ 4.2</p>
+
+                        <a href="my-bookings.html" class="btn btn-primary">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-md-4">
+                <div class="card text-white">
+                    <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e" class="card-img-top">
+
+                    <div class="card-body">
+                        <h5 class="card-title">Hit N Run Turf</h5>
+                        <p>Tirupur</p>
+                        <p class="price">₹1000/hr</p>
+                        <p class="rating">⭐ 3.8</p>
+
+                        <a href="my-bookings.html" class="btn btn-primary">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-md-4">
+                <div class="card text-white">
+                    <img src="nightturf.jpg" class="card-img-top">
+
+                    <div class="card-body">
+                        <div class="offer">20% OFF</div>
+                        <h5 class="card-title">Shuffle Sports Arena</h5>
+                        <p>Coimbatore</p>
+                        <p class="price">₹1200/hr</p>
+                        <p class="rating">⭐ 4.5</p>
+
+                        <a href="my-bookings.html" class="btn btn-primary">
+                            Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
